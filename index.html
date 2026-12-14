@@ -1,70 +1,156 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>یارِ درس | دستیار هوشمند آموزشی</title>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#68738a;--brand:#5b5bd6;--brand2:#8585f4;--line:#e7eaf2;--good:#16865b;--soft:#efefff}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#68738a;--brand:#5b5bd6;--brand2:#8585f4;--line:#e7eaf2;--soft:#efefff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-header{background:linear-gradient(120deg,#27276f,#6262df);color:white;padding:25px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:linear-gradient(120deg,#27276f,#6262df);color:#fff;padding:25px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 h1{font-size:25px;margin:0}header p{margin:4px 0 0;color:#e4e4ff}.pill{background:#ffffff20;border:1px solid #ffffff50;border-radius:30px;padding:7px 13px;font-size:13px}
 main{max-width:1180px;margin:22px auto;padding:0 16px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 20px #20265009}.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
 h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.stat{font-size:26px;font-weight:bold;color:var(--brand)}.bar{height:9px;background:#eceefa;border-radius:20px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0}
-button,select,input,textarea{font:inherit;border-radius:11px;border:1px solid var(--line);padding:10px 12px;background:white;color:var(--ink)}button{cursor:pointer;background:var(--brand);color:white;border:0;font-weight:bold}button.secondary{background:var(--soft);color:var(--brand)}button.ghost{background:#f3f5fa;color:#39435b}button:hover{filter:brightness(.97)}input,select,textarea{width:100%;margin:5px 0 10px}textarea{min-height:90px;resize:vertical}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.subject{border:1px solid var(--line);padding:12px;border-radius:13px;background:#fbfbff}.subject b{display:block}.subject small{color:var(--muted)}
-.chat{height:270px;overflow:auto;background:#fafaff;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px}.bubble{max-width:90%;padding:10px 13px;border-radius:14px;margin:8px 0;white-space:pre-wrap}.bot{background:#eeeefe;margin-left:auto}.user{background:#e8f5ee;margin-right:auto}.timer{font-size:36px;font-weight:bold;text-align:center;color:var(--brand);font-variant-numeric:tabular-nums;margin:8px}.task{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.task input{width:auto;margin:0}.task.done span{text-decoration:line-through;color:#8992a4}
+button,select,input,textarea{font:inherit;border-radius:11px;border:1px solid var(--line);padding:10px 12px;background:white;color:var(--ink)}button{cursor:pointer;background:var(--brand);color:white;border:0;font-weight:bold}button.secondary{background:var(--soft);color:var(--brand)}button.ghost{background:#f3f5fa;color:#39435b}button:disabled{opacity:.6;cursor:wait}input,select,textarea{width:100%;margin:5px 0 10px}textarea{min-height:90px;resize:vertical}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.subject{border:1px solid var(--line);padding:12px;border-radius:13px;background:#fbfbff}.subject b{display:block}.subject small{color:var(--muted)}
+.chat{height:270px;overflow:auto;background:#fafaff;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px}.bubble{max-width:90%;padding:10px 13px;border-radius:14px;margin:8px 0;white-space:pre-wrap}.bot{background:#eeeefe;margin-left:auto}.user{background:#e8f5ee;margin-right:auto}.settings{border:1px solid var(--line);border-radius:13px;padding:10px;margin-bottom:10px;background:#fff}.settings summary{cursor:pointer;font-weight:bold}.settings .row>*{min-width:180px}.timer{font-size:36px;font-weight:bold;text-align:center;color:var(--brand);font-variant-numeric:tabular-nums;margin:8px}.task{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.task input{width:auto;margin:0}.task.done span{text-decoration:line-through;color:#8992a4}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 @media(max-width:800px){.span3,.span4,.span5,.span7,.span8{grid-column:span 12}.subjects{grid-template-columns:repeat(2,1fr)}}
-</style></head>
+</style>
+</head>
 <body>
-<header><div><div style="font-size:20px;font-weight:bold;margin-bottom:8px;color:#fff4c2">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</div><h1>🧠 یارِ درس</h1><p>مرکز هوشمند یادگیری، تمرین و برنامه‌ریزی تو</p></div><div class="pill">پایه هفتم · هدف: پیشرفت در همه درس‌ها</div></header>
+<header>
+<div><div style="font-size:20px;font-weight:bold;margin-bottom:8px;color:#fff4c2">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</div><h1>🧠 یارِ درس</h1><p>مرکز هوشمند یادگیری، تمرین و برنامه‌ریزی تو</p></div>
+<div class="pill">پایه هفتم · هدف: پیشرفت در همه درس‌ها</div>
+</header>
 <main><div class="grid">
 <section class="card span3"><div class="muted">زمان مطالعه امروز</div><div class="stat" id="todayTime">۰ دقیقه</div><div class="bar"><i id="timeBar"></i></div><small class="muted">هدف روزانه: ۱۲۰ دقیقه</small></section>
 <section class="card span3"><div class="muted">تمرین‌های پاسخ‌داده‌شده</div><div class="stat" id="answered">۰</div><small class="muted">با هر تمرین، تجربه‌ات بیشتر می‌شود</small></section>
 <section class="card span3"><div class="muted">پاسخ‌های درست</div><div class="stat" id="correct">۰</div><small class="muted">پیشرفت قدم‌به‌قدم</small></section>
 <section class="card span3"><div class="muted">روزهای پیوسته</div><div class="stat" id="streak">۰</div><small class="muted">با استمرار، نتیجه می‌گیری</small></section>
 
-<section class="card span7"><h2>🤖 دستیار آموزشی</h2><p class="muted">سؤال درسی‌ات را بنویس یا یکی از پیشنهادها را انتخاب کن. این نسخه برای کارهای پایه، راهنمای آفلاین دارد.</p>
-<div class="chat" id="chat"><div class="bubble bot">سلام! من یار درس هستم. چه چیزی را می‌خواهی یاد بگیری؟ می‌توانی سؤال درسی، درخواست توضیح ساده یا درخواست تمرین بنویسی.</div></div>
-<div class="row"><input id="ask" placeholder="مثلاً: معادله ۳x + ۵ = ۲۰ را توضیح بده" onkeydown="if(event.key==='Enter')askAI()"><button onclick="askAI()">ارسال</button></div>
+<section class="card span7">
+<h2>🤖 دستیار آموزشی هوشمند</h2>
+<details class="settings">
+<summary>تنظیمات اتصال هوش مصنوعی</summary>
+<div class="row">
+<label>Endpoint<input id="apiBase" value="https://api.openai.com/v1"></label>
+<label>Model<input id="model" value="gpt-4o-mini"></label>
+</div>
+<label>API Key<input id="apiKey" type="password" autocomplete="off" placeholder="در حافظه همین نشست نگه داشته می‌شود"></label>
+<small class="muted">بدون کلید، دستیار از پاسخ‌های آموزشی آفلاین استفاده می‌کند. کلید در فایل یا localStorage ذخیره نمی‌شود.</small>
+</details>
+<div class="chat" id="chat"><div class="bubble bot">سلام! من یار درس هستم. چه چیزی را می‌خواهی یاد بگیری؟ می‌توانی سؤال درسی، درخواست توضیح ساده یا تمرین بنویسی.</div></div>
+<div class="row"><input id="ask" placeholder="مثلاً: معادله ۳x + ۵ = ۲۰ را توضیح بده" onkeydown="if(event.key==='Enter')askAI()"><button id="sendBtn" onclick="askAI()">ارسال</button></div>
 <div class="row"><button class="secondary" onclick="quick('از من یک سؤال ریاضی پایه هفتم بپرس')">تمرین ریاضی</button><button class="secondary" onclick="quick('یک نکته علوم هفتم یادم بده')">نکته علوم</button><button class="secondary" onclick="quick('برای درس قرآن از من سؤال بپرس')">تمرین قرآن</button></div>
 </section>
+
 <section class="card span5"><h2>⏱️ تمرکز هوشمند</h2><p class="muted">یک بازه مطالعه انتخاب کن و بدون حواس‌پرتی درس بخوان.</p>
 <select id="mins"><option value="25">۲۵ دقیقه تمرکز</option><option value="15">۱۵ دقیقه تمرکز</option><option value="45">۴۵ دقیقه تمرکز</option></select>
 <div class="timer" id="clock">۲۵:۰۰</div><div class="row"><button onclick="startTimer()">شروع</button><button class="secondary" onclick="pauseTimer()">توقف</button><button class="ghost" onclick="resetTimer()">بازنشانی</button></div><p class="muted" id="timerMsg">بعد از هر بازه، کمی استراحت کن.</p></section>
 
 <section class="card span8"><h2>📚 درس‌های من</h2><div class="subjects">
-<div class="subject"><b>➗ ریاضی</b><small>جبر، معادله، هندسه</small></div><div class="subject"><b>🔬 علوم</b><small>فصل‌ها، آزمایش، مفاهیم</small></div><div class="subject"><b>📖 فارسی</b><small>معنی، دستور، املا</small></div><div class="subject"><b>🌍 مطالعات</b><small>جغرافیا، تاریخ، مدنی</small></div><div class="subject"><b>🕌 قرآن</b><small>معنی آیات، پیام‌ها</small></div><div class="subject"><b>🇬🇧 انگلیسی</b><small>واژگان، گرامر، مکالمه</small></div></div></section>
-<section class="card span4"><h2>🎯 هدف‌های من</h2><div id="goals"><div class="task"><input type="checkbox" onchange="goalChanged(this)"><span>امروز ۲ ساعت مطالعه کنم</span></div><div class="task"><input type="checkbox" onchange="goalChanged(this)"><span>۱۰ واژه انگلیسی یاد بگیرم</span></div><div class="task"><input type="checkbox" onchange="goalChanged(this)"><span>یک تمرین ریاضی حل کنم</span></div><div class="task"><input type="checkbox" onchange="goalChanged(this)"><span>یک آیه قرآن مرور کنم</span></div></div><div class="row"><input id="newGoal" placeholder="هدف تازه..."><button onclick="addGoal()">افزودن</button></div></section>
+<div class="subject"><b>➗ ریاضی</b><small>جبر، معادله، هندسه</small></div><div class="subject"><b>🔬 علوم</b><small>فصل‌ها، آزمایش، مفاهیم</small></div><div class="subject"><b>📖 فارسی</b><small>معنی، دستور، املا</small></div><div class="subject"><b>🌍 مطالعات</b><small>جغرافیا، تاریخ، مدنی</small></div><div class="subject"><b>🕌 قرآن</b><small>معنی آیات، پیام‌ها</small></div><div class="subject"><b>🇬🇧 انگلیسی</b><small>واژگان، گرامر، مکالمه</small></div>
+</div></section>
+<section class="card span4"><h2>🎯 هدف‌های من</h2><div id="goals">
+<div class="task"><input type="checkbox" onchange="goalChanged(this)"><span>امروز ۲ ساعت مطالعه کنم</span></div><div class="task"><input type="checkbox" onchange="goalChanged(this)"><span>۱۰ واژه انگلیسی یاد بگیرم</span></div><div class="task"><input type="checkbox" onchange="goalChanged(this)"><span>یک تمرین ریاضی حل کنم</span></div><div class="task"><input type="checkbox" onchange="goalChanged(this)"><span>یک آیه قرآن مرور کنم</span></div>
+</div><div class="row"><input id="newGoal" placeholder="هدف تازه..."><button onclick="addGoal()">افزودن</button></div></section>
 
-<section class="card span5"><h2>📝 آزمون کوتاه</h2><div class="muted" id="qSubject">ریاضی · پایه هفتم</div><h3 id="question">اگر ۳x = ۲۱ باشد، x چند است؟</h3><div id="choices"><button class="ghost" onclick="answer(0)">۵</button> <button class="ghost" onclick="answer(1)">۷</button> <button class="ghost" onclick="answer(2)">۸</button></div><p id="feedback" class="muted">یک گزینه را انتخاب کن.</p><button class="secondary" onclick="nextQuestion()">سؤال بعدی</button></section>
+<section class="card span5"><h2>📝 آزمون کوتاه</h2><div class="muted">ریاضی · پایه هفتم</div><h3 id="question">اگر ۳x = ۲۱ باشد، x چند است؟</h3><div id="choices"><button class="ghost" onclick="answer(0)">۵</button> <button class="ghost" onclick="answer(1)">۷</button> <button class="ghost" onclick="answer(2)">۸</button></div><p id="feedback" class="muted">یک گزینه را انتخاب کن.</p><button class="secondary" onclick="nextQuestion()">سؤال بعدی</button></section>
 <section class="card span7"><h2>🗓️ برنامه پیشنهادی روزانه</h2><div class="task"><b>۳۰ دقیقه</b><span>ریاضی: یادگیری + حل تمرین</span></div><div class="task"><b>۲۵ دقیقه</b><span>علوم: مطالعه و خلاصه‌نویسی</span></div><div class="task"><b>۲۰ دقیقه</b><span>فارسی و مطالعات: مرور نکته‌ها</span></div><div class="task"><b>۲۰ دقیقه</b><span>قرآن: روخوانی و معنی آیات</span></div><div class="task"><b>۲۰ دقیقه</b><span>انگلیسی: واژگان و جمله‌سازی</span></div><div class="task"><b>۵ دقیقه</b><span>مرور اشتباهات و برنامه فردا</span></div></section>
 <section class="card span12"><h2>📓 دفتر یادداشت</h2><textarea id="notes" placeholder="نکته‌ها، سؤال‌ها و کارهایی که باید مرور کنی را اینجا بنویس..."></textarea><div class="row"><button onclick="saveNotes()">ذخیره یادداشت</button><span class="muted" id="saveMsg">یادداشت‌ها در همین مرورگر ذخیره می‌شوند.</span></div></section>
-</div></main><footer>یار درس · نسخه آزمایشی آفلاین · اطلاعاتت فقط در حافظه همین مرورگر ذخیره می‌شود.</footer>
+</div></main>
+<footer>یار درس · پاسخ آفلاین همراه و اتصال اختیاری OpenAI-compatible</footer>
 <script>
-const $=id=>document.getElementById(id);let stats=JSON.parse(localStorage.getItem('studyStats')||'{"minutes":0,"answered":0,"correct":0,"streak":0}');
+const $=id=>document.getElementById(id);
+let stats=JSON.parse(localStorage.getItem('studyStats')||'{"minutes":0,"answered":0,"correct":0,"streak":0}');
+let conversation=[{role:'system',content:'تو یک دستیار آموزشی فارسی‌زبان برای دانش‌آموز پایه هفتم هستی. پاسخ‌ها را کوتاه، دقیق، تشویق‌کننده و مرحله‌به‌مرحله بده. برای سؤال‌های ریاضی راه حل را توضیح بده، خود جواب را بدون توضیح کامل نده و در پایان یک تمرین ساده پیشنهاد کن.'}];
 function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 function render(){ $('todayTime').textContent=fa(stats.minutes)+' دقیقه';$('answered').textContent=fa(stats.answered);$('correct').textContent=fa(stats.correct);$('streak').textContent=fa(stats.streak);$('timeBar').style.width=Math.min(100,stats.minutes/120*100)+'%';localStorage.setItem('studyStats',JSON.stringify(stats))}
 render();
-function addBubble(t,who){let d=document.createElement('div');d.className='bubble '+who;d.textContent=t;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight}
+function addBubble(t,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=t;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight;return d}
 function quick(t){$('ask').value=t;askAI()}
-function askAI(){let q=$('ask').value.trim();if(!q)return;addBubble(q,'user');$('ask').value='';let a='';let s=q.toLowerCase();
-if(s.includes('۳x')||s.includes('3x')||s.includes('معادله')||s.includes('جبر'))a='برای حل معادله، باید x را تنها کنیم. مثال: ۳x + ۵ = ۲۰\n۱) از دو طرف ۵ کم می‌کنیم: ۳x = ۱۵\n۲) دو طرف را بر ۳ تقسیم می‌کنیم: x = ۵\nحالا خودت امتحان کن: اگر ۲x + ۴ = ۱۴ باشد، x چند است؟';
-else if(s.includes('علوم'))a='نکته علوم: در تغییر فیزیکی، جنس ماده عوض نمی‌شود؛ مثل خرد شدن کاغذ. در تغییر شیمیایی، ماده تازه‌ای به وجود می‌آید؛ مثل زنگ زدن آهن. دوست داری از همین مبحث آزمون بدهم؟';
-else if(s.includes('قرآن'))a='برای مطالعه قرآن: ابتدا آیه را شمرده بخوان، سپس معنی واژه‌های مهم را بررسی کن و در پایان پیام آیه را با یک جمله بنویس. می‌توانیم از معنی و پیام آیات تمرین کنیم.';
-else if(s.includes('انگلیسی')||s.includes('english'))a='تمرین کوتاه انگلیسی: جمله «I want to become a dentist» یعنی «می‌خواهم دندان‌پزشک شوم». حالا با الگوی I want to ... یک جمله درباره هدفت بساز.';
-else if(s.includes('برنامه'))a='برنامه پیشنهادی دو ساعته در همین صفحه آمده است. بهتر است بین بخش‌ها ۵ دقیقه استراحت کوتاه داشته باشی و سخت‌ترین درس را زمانی بخوانی که تمرکزت بیشتر است.';
-else a='سؤال خوبی است! این نسخه آفلاین پاسخ‌گوی همه موضوع‌ها نیست. می‌توانی موضوع را مشخص‌تر بنویسی یا از بخش آزمون و برنامه روزانه استفاده کنی. برای پاسخ هوش مصنوعی واقعی و گفت‌وگوی آزاد، باید این صفحه به یک سرویس هوش مصنوعی با اتصال امن و کلید API متصل شود.';
-setTimeout(()=>addBubble(a,'bot'),250)}
+function offlineAnswer(q){
+  const s=q.toLowerCase();
+  const eq=s.match(/([+-]?\d+(?:\.\d+)?)\s*[x×]\s*([+-])\s*(\d+(?:\.\d+)?)\s*=\s*(\d+(?:\.\d+)?)/);
+  if(eq){
+    const a=Number(eq[1]),sign=eq[2]==='+'?1:-1,b=sign*Number(eq[3]),rhs=Number(eq[4]),x=(rhs-b)/a;
+    return `بیایید معادله را مرحله‌به‌مرحله حل کنیم:\n${eq[1]}x ${eq[2]} ${eq[3]} = ${eq[4]}\n۱) عدد ثابت را به طرف دوم می‌بریم.\n۲) معادله را به شکل ${eq[1]}x = ${rhs-b} می‌نویسیم.\n۳) دو طرف را بر ${eq[1]} تقسیم می‌کنیم.\nجواب: x = ${Number.isInteger(x)?x:x.toFixed(2)}\nحالا معادله «۲x + ۳ = ۱۱» را خودت حل کن.`;
+  }
+  if(/معادله|x\s*=|جبر/.test(s)){
+    return `برای حل یک معادله یک‌مرحله‌ای:\n۱) مجهول را یکی طرف نگه دار.\n۲) عمل‌های مختلف را از دو طرف معادله انجام بده.\n۳) عددها را جمع یا تفریق کن.\n۴) در آخر مجهول را تقسیم کن تا x به دست آید.\nمثال: ۳x + ۵ = ۲۰\n۳x = ۱۵  ←  دو طرف را ۵ واحد کم می‌کنیم\nx = ۵  ←  دو طرف را بر ۳ تقسیم می‌کنیم\nتمرین: ۲x + ۴ = ۱۴ را حل کن.`;
+  }
+  if(/علوم|فیزیکی|شیمیایی|ذوب|سوختن|ماده/.test(s)){
+    return `نکته علوم پایه هفتم:\n• تغییر فیزیکی: جنس ماده عوض نمی‌شود؛ مثل ذوب شدن یخ، خرد شدن کاغذ یا تبخیر آب.\n• تغییر شیمیایی: ماده‌های تازه‌ای ساخته می‌شوند؛ مثل سوختن چوب یا زنگ زدن آهن.\nتمرین: «تبدیل آب به بخار» تغییر فیزیکی است یا شیمیایی؟`;
+  }
+  if(/قرآن|آیه/.test(s)){
+    return `روش مطالعه قرآن:\n۱) آیه را شمرده و با توجه به نشانه‌های وقف بخوان.\n۲) واژه‌های ناآشنا را پیدا کن و معنا کن.\n۳) معنای اصلی آیه را در یک جمله بنویس.\n۴) پیام عملی آیه را مشخص کن؛ مثلاً چه رفتاری را می‌پذیری و چه رفتاری را کنار می‌گذاری؟\nیک آیه انتخاب کن و بخواهیم روی همین مراحل کار کنیم.`;
+  }
+  if(/انگلیسی|english|گرامر|vocabulary|واژه/.test(s)){
+    return `تمرین انگلیسی:\nالگوی «I want to ...» به معنی «می‌خواهم ...» است.\nمثال: I want to become a doctor. — می‌خواهم پزشک شوم.\nحالا جمله‌ت را بساز:\n«I want to ...»\nسپس معنا و تلفظ واژگان جدید را در دفتر یادداشت بنویس.`;
+  }
+  if(/فارسی|املا|دستور|معنی واژه|نثر|شعر/.test(s)){
+    return `برای فارسی خوب بخوان:\n• متن را سه بار بخوان: کلی، دقیق و معنی‌محور.\n• واژه‌ها را در جمله‌ای متفاوت استفاده کن.\n• فعل‌ها را از نظر زمان تشخیص بده.\n• برای املا، ده واژه را بنویس و تلفظ آن‌ها را با معنی مقایسه کن.\nیک واژه یا جمله بفرست تا باهم تمرین کنیم.`;
+  }
+  if(/مطالعات|جغرافیا|تاریخ|مدنی/.test(s)){
+    return `برای درس مطالعات:\n۱) جایگاه یا زمان موضوع را مشخص کن.\n۲) علت و اثر را جداگانه بنویس.\n۳) یک مثال روزمره پیدا کن.\n۴) موضوع را در سه جمله برای یک دوست توضیح بده.\nمی‌توانی بپرسی: «چرخه آب چیست؟»، «هخامنشیان چه می‌کردند؟» یا «قانون چیست؟»`;
+  }
+  if(/برنامه|مطالعه|تمرکز|استراحت/.test(s)){
+    return `برنامه پیشنهادی دو ساعته:\n• ۳۰ دقیقه ریاضی\n• ۲۵ دقیقه علوم\n• ۲۰ دقیقه فارسی و مطالعات\n• ۲۰ دقیقه قرآن\n• ۲۰ دقیقه انگلیسی\n• ۵ دقیقه مرور اشتباهات\nبین درس‌ها ۵ دقیقه استراحت کن و درس سخت‌تر را در زمان بالاترین تمرکز بخوان.`;
+  }
+  if(/سؤال|تمرین|question|quiz/.test(s)){
+    return `یک تمرین پایه هفتم:\nاگر ۳x = ۲۱ باشد، مقدار x چند است؟\nالف) ۵\nب) ۷\nج) ۸\nابتدا معادله را در ذهن حل کن؛ برای راهنمایی کامل بنویس «معادله را توضیح بده».`;
+  }
+  return `سؤال شما را دریافت کردم: «${q}»\nمی‌توانی درس را دقیق‌تر بنویسی؛ مثلاً «ریاضی معادله»، «علوم تغییر شیمیایی»، «قرآن معنی آیه»، «انگلیسی گرامر» یا «فارسی املا». من می‌توانم توضیح قدم‌به‌قدم، نمونه تمرین و راهنمایی آفلاین ارائه کنم.`;
+}
+async function askAI(){
+  const q=$('ask').value.trim();if(!q)return;
+  addBubble(q,'user');$('ask').value='';
+  const key=$('apiKey').value.trim();
+  const base=$('apiBase').value.trim().replace(/\/$/,'');
+  const model=$('model').value.trim();
+  const send=$('sendBtn');send.disabled=true;
+  const loading=addBubble('در حال پاسخ‌گویی...','bot');
+  conversation.push({role:'user',content:q});
+  if(!key){
+    await new Promise(resolve=>setTimeout(resolve,250));
+    loading.remove();
+    const answer=offlineAnswer(q);
+    addBubble(answer,'bot');
+    conversation.push({role:'assistant',content:answer});
+    send.disabled=false;
+    return;
+  }
+  try{
+    const res=await fetch(base+'/chat/completions',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+      body:JSON.stringify({model,messages:conversation,temperature:.7})
+    });
+    if(!res.ok){const text=await res.text();throw new Error((text||res.statusText).slice(0,500))}
+    const data=await res.json();
+    const answer=data.choices?.[0]?.message?.content?.trim();
+    if(!answer)throw new Error('پاسخ قابل خواندن دریافت نشد.');
+    loading.remove();addBubble(answer,'bot');
+    conversation.push({role:'assistant',content:answer});
+  }catch(err){
+    loading.remove();
+    addBubble('اتصال انجام نشد: '+(err.message||String(err))+'\nEndpoint و CORS سرویس را بررسی کن.','bot');
+  }finally{send.disabled=false}
+}
 function goalChanged(el){el.parentElement.classList.toggle('done',el.checked)}
-function addGoal(){let v=$('newGoal').value.trim();if(!v)return;let d=document.createElement('div');d.className='task';let c=document.createElement('input');c.type='checkbox';c.onchange=()=>goalChanged(c);let s=document.createElement('span');s.textContent=v;d.append(c,s);$('goals').append(d);$('newGoal').value=''}
-let questions=[['اگر ۳x = ۲۱ باشد، x چند است؟',['۵','۷','۸'],1,'چون ۲۱ ÷ ۳ = ۷.'],['کدام مورد تغییر شیمیایی است؟',['ذوب یخ','پاره کردن کاغذ','سوختن چوب'],2,'سوختن چوب ماده‌های تازه ایجاد می‌کند.'],['معنی واژه “careful” چیست؟',['دقیق و محتاط','سریع','خسته'],0,'Careful یعنی مراقب و محتاط.'],['کدام گزینه فعل است؟',['زیبا','نوشتند','کتاب'],1,'«نوشتند» انجام کار را نشان می‌دهد.']];
-let qi=0;function showQ(){let q=questions[qi];$('question').textContent=q[0];$('choices').innerHTML='';q[1].forEach((v,i)=>{let b=document.createElement('button');b.className='ghost';b.textContent=v;b.onclick=()=>answer(i);$('choices').append(b)});$('feedback').textContent='یک گزینه را انتخاب کن.'}
-function answer(i){let q=questions[qi];stats.answered++;if(i===q[2]){stats.correct++;$('feedback').textContent='آفرین! پاسخ درست است. '+q[3]}else $('feedback').textContent='این بار درست نبود. پاسخ صحیح: '+q[1][q[2]]+'. '+q[3];render();[...$('choices').children].forEach(b=>b.disabled=true)}
+function addGoal(){const v=$('newGoal').value.trim();if(!v)return;const d=document.createElement('div');d.className='task';const c=document.createElement('input');c.type='checkbox';c.onchange=()=>goalChanged(c);const s=document.createElement('span');s.textContent=v;d.append(c,s);$('goals').append(d);$('newGoal').value=''}
+const questions=[['اگر ۳x = ۲۱ باشد، x چند است؟',['۵','۷','۸'],1,'چون ۲۱ ÷ ۳ = ۷.'],['کدام مورد تغییر شیمیایی است؟',['ذوب یخ','پاره کردن کاغذ','سوختن چوب'],2,'سوختن چوب ماده‌های تازه ایجاد می‌کند.'],['معنی واژه “careful” چیست؟',['دقیق و محتاط','سریع','خسته'],0,'Careful یعنی مراقب و محتاط.'],['کدام گزینه فعل است؟',['زیبا','نوشتند','کتاب'],1,'«نوشتند» انجام کار را نشان می‌دهد.']];
+let qi=0;
+function showQ(){const q=questions[qi];$('question').textContent=q[0];$('choices').innerHTML='';q[1].forEach((v,i)=>{const b=document.createElement('button');b.className='ghost';b.textContent=v;b.onclick=()=>answer(i);$('choices').append(b)});$('feedback').textContent='یک گزینه را انتخاب کن.'}
+function answer(i){const q=questions[qi];stats.answered++;if(i===q[2]){stats.correct++;$('feedback').textContent='آفرین! پاسخ درست است. '+q[3]}else $('feedback').textContent='این بار درست نبود. پاسخ صحیح: '+q[1][q[2]]+'. '+q[3];render();[...$('choices').children].forEach(b=>b.disabled=true)}
 function nextQuestion(){qi=(qi+1)%questions.length;showQ()}showQ();
 $('notes').value=localStorage.getItem('studyNotes')||'';function saveNotes(){localStorage.setItem('studyNotes',$('notes').value);$('saveMsg').textContent='ذخیره شد ✓'}
-let total=25*60,remaining=total,interval=null;function displayClock(){let m=Math.floor(remaining/60),s=remaining%60;$('clock').textContent=fa(m)+':'+fa(String(s).padStart(2,'0'))}
+let total=25*60,remaining=total,interval=null;
+function displayClock(){const m=Math.floor(remaining/60),s=remaining%60;$('clock').textContent=fa(m)+':'+fa(String(s).padStart(2,'0'))}
 $('mins').onchange=()=>{total=Number($('mins').value)*60;remaining=total;displayClock()};displayClock();
 function startTimer(){if(interval)return;interval=setInterval(()=>{remaining--;displayClock();if(remaining<=0){clearInterval(interval);interval=null;stats.minutes+=Number($('mins').value);render();$('timerMsg').textContent='آفرین! یک بازه تمرکز کامل شد. کمی استراحت کن.'}},1000)}
 function pauseTimer(){clearInterval(interval);interval=null;$('timerMsg').textContent='زمان متوقف شد.'}
 function resetTimer(){pauseTimer();remaining=total;displayClock();$('timerMsg').textContent='آماده شروع دوباره‌ای؟'}
-</script></body></html>
+</script>
+</body>
+</html>
